@@ -1,117 +1,14 @@
 # Core functionalities
 requests>=2.32,<3.0
-sentence-transformers>=4.1.0,<5.0.0
-torch>=2.7.1+cpu,<2.8.0+cpu --find-links https://download.pytorch.org/whl/cpu
-scikit-learn>=1.7.0,<1.8.0
-transformers>=4.40.0,<5.0.0
+python-dotenv>=1.0.0,<2.0.0
+openai>=1.0.0,<2.0.0
 
 # UI
 streamlit>=1.30.0,<2.0.0
 
-# Testing (optional for deployment, but good for reproducibility)
-# pytest>=8.0.0,<9.0.0
-# pytest-mock>=3.12.0,<4.0.0
-
-# Dependencies that are often good to pin or specify if issues arise:
-# From streamlit and its dependencies (versions from pip install log)
-altair<6,>=4.0
-blinker<2,>=1.5.0
-cachetools<7,>=4.0
-click<9,>=7.0
-packaging<26,>=20
-pandas<3,>=1.4.0
-pillow<12,>=7.1.0
-protobuf<7,>=3.20
-pyarrow>=7.0
-tenacity<10,>=8.1.0
-toml<2,>=0.10.1
-watchdog<7,>=2.1.5
-gitpython!=3.1.19,<4,>=3.0.7
-pydeck<1,>=0.8.0b4
-tornado!=6.5.0,<7,>=6.0.3
-# numpy is pulled by torch, pandas, etc.
-# typing-extensions is pulled by many
-
-# From sentence-transformers, transformers and their dependencies (versions from pip install log)
-huggingface-hub>=0.20.0
-tqdm # standard utility
-# numpy (already covered)
-safetensors>=0.4.3
-tokenizers<0.22,>=0.21 # Specific version from earlier install
-PyYAML>=5.1
-regex!=2019.12.17
-scipy # standard utility, usually pulled by scikit-learn or sentence-transformers
-
-# Notes for deployment:
-# 1. The `torch --find-links` line is crucial for ensuring CPU version of PyTorch is used if GPU is not available/intended.
-# 2. Some platforms might require removing the testing libraries (pytest, pytest-mock) for deployment builds.
-# 3. Exact versions captured by `pip freeze` in a clean environment are the most reliable.
-#    This list is an attempt to create a robust set based on previous installations.
-# 4. If disk space is an issue on the platform, consider looking for smaller alternative models or techniques.
-# 5. Python version: Ensure your deployment platform supports Python 3.12 (as used in dev).
-#    If not, you might need a runtime.txt (Heroku) or platform-specific configuration.
-#    Streamlit Community Cloud usually detects Python version or lets you specify.
-#    For example, create a runtime.txt with: python-3.12.11
-#    Or a .python-version file with: 3.12.11
-
-# Minimal list for basic functionality (if above is too verbose or causes conflicts):
-# requests
-# sentence-transformers
-# torch --find-links https://download.pytorch.org/whl/cpu
-# scikit-learn
-# transformers
-# streamlit
-# protobuf<4.0.0 # Sometimes needed for specific streamlit/torch compat, e.g. <3.20.0 might be too old, <4 needed by S2
-# Ensure numpy, pandas are also present as they are core.
-# altair # for streamlit charts if any are used indirectly
-# Forcing CPU version of torch might require:
-# torch==2.7.1+cpu --index-url https://download.pytorch.org/whl/cpu
-# Remove the --find-links part if using --index-url for torch.
-# The original install used: torch-2.7.1+cpu
-# sentence_transformers-4.1.0
-# scikit_learn-1.7.0
-# streamlit-1.46.0
-# transformers-4.52.4
-# requests-2.32.4
-# Use these exact versions if range specifiers cause issues.
-# For example:
-# torch==2.7.1+cpu --index-url https://download.pytorch.org/whl/cpu
-# sentence-transformers==4.1.0
-# scikit-learn==1.7.0
-# streamlit==1.46.0
-# transformers==4.52.4
-# requests==2.32.4
-# protobuf==3.20.3 # A common version that works with many things. Or try <4.
-# altair
-# pandas
-# numpy
-# huggingface-hub
-# tokenizers==0.21.1 # As installed earlier
-
-# Final proposed minimal set for requirements.txt:
-#altair>=5.0.0 # Streamlit dependency
-#blinker>=1.6.2 # Streamlit dependency
-#cachetools>=4.2.2 # Streamlit dependency
-#click>=7.1.2 # Streamlit dependency
-#huggingface-hub>=0.20.0 # Transformers dependency
-#numpy>=1.19.3 # Pandas/Torch/etc. dependency
-#packaging>=20.2 # Streamlit dependency
-#pandas>=1.3.0 # Streamlit dependency
-#pillow>=7.1.2 # Streamlit dependency
-#protobuf==3.20.3 # Common compatible version, <4. S2 was using 6.31.1 with Python 3.9?
-#pyarrow>=6.0 # Streamlit dependency
-#pydeck>=0.8.0b4 # Streamlit dependency
-#PyYAML>=5.1 # Transformers dependency
-#regex!=2019.12.17 # Transformers dependency
-#requests==2.32.4
-#safetensors>=0.4.1 # Transformers dependency
-#scikit-learn==1.7.0
-#scipy>=1.4.1 # Sentence-transformers dependency
-#sentence-transformers==4.1.0
-#streamlit==1.46.0
-#tenacity>=8.1.0 # Streamlit dependency
-#tokenizers==0.21.1 # Transformers dependency
-#toml>=0.10.1 # Streamlit dependency
-#torch==2.7.1+cpu --index-url https://download.pytorch.org/whl/cpu
-#transformers==4.52.4
-#watchdog>=2.1.5 # Streamlit dependency
+# --- Notes ---
+# This is a minimal set of dependencies for the web app.
+# AI features like summarization will be handled via API calls
+# to avoid large local model dependencies.
+# The original 'transformers' and 'torch' dependencies were removed
+# due to their large size, which caused deployment issues.
